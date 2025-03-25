@@ -1,0 +1,71 @@
+Содержание: Подробное описание классов и методов
+[Контроллеры](https://github.com/idol696/starbank/wiki/Architect#1-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80%D1%8B-controller) управляют запросами пользователей.
+[Сервисы](https://github.com/idol696/starbank/wiki/Architect#2-%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B-service) реализуют бизнес-логику.
+[Обработчики правил](https://github.com/idol696/starbank/wiki/Architect#3-%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B8-%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB-servicerulehandlers) проверяют условия рекомендаций.
+[Репозитории](https://github.com/idol696/starbank/wiki/Architect#4-%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8-repository) управляют данными в БД.
+[Модели](https://github.com/idol696/starbank/wiki/Architect#5-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-model) описывают структуру данных.
+[Telegram Bot](https://github.com/idol696/starbank/wiki/Architect#6-telegram-bot-bots) обрабатывает запросы пользователей и взаимодействует с сервисом рекомендаций.
+🔹 Основные компоненты проекта
+1. Контроллеры (controller/)
+Контроллеры обеспечивают взаимодействие API с клиентами и управляют обработкой запросов.
+
+RecommendationController - Обрабатывает запросы на получение рекомендаций.
+RuleController - Управляет динамическими правилами рекомендаций.
+ManagementController - Позволяет очищать кеш и получать информацию о сервисе.
+[Подробное описание классов и методов контроллеров](https://github.com/idol696/starbank/wiki/Controller)
+
+2. Сервисы (service/)
+Сервисы реализуют бизнес-логику работы системы.
+
+RecommendationService - Интерфейс для работы с рекомендациями.
+RecommendationServiceImpl - Реализация сервиса рекомендаций, проверяет правила и подбирает продукты.
+[Подробное описание классов и методов RecommendationService](https://github.com/idol696/starbank/wiki/Recommendation-Service)
+
+RuleService - Интерфейс управления правилами.
+RuleServiceImpl - Реализует динамическую логику проверки правил и их хранения.
+[Подробное описание классов и методов RuleService](https://github.com/idol696/starbank/wiki/RuleService)
+
+3. Обработчики правил (service/rulehandlers/)
+Каждый обработчик отвечает за проверку определённого правила.
+
+RuleHandler - Интерфейс для всех обработчиков правил.
+RuleMasterHandler - Базовый класс с общей логикой работы с транзакциями.
+UserOfHandler - Проверяет, использует ли пользователь продукт.
+ActiveUserOfHandler - Проверяет активность пользователя по количеству транзакций.
+TransactionSumCompareHandler - Сравнивает сумму транзакций с указанным значением.
+TransactionSumCompareDepositWithdrawHandler - Сравнивает суммы пополнений и расходов.
+[Подробное описание классов и методов Обработчиков RuleHandlers](https://github.com/idol696/starbank/wiki/RuleService#rulehandlerjava)
+
+4. Репозитории (repository/)
+Отвечают за работу с базой данных.
+
+UserRepository - Получает данные о пользователях.
+TransactionRepository - Анализирует транзакции пользователей.
+RuleSetRepository - Работает с наборами правил.
+RuleStatRepository - Ведёт статистику срабатывания правил.
+[Подробное описание классов и методов RecommendationService](https://github.com/idol696/starbank/wiki/Repository)
+
+5. Модели данных (model/)
+Определяют основные структуры данных.
+
+User - Модель пользователя.
+Product - Модель банковского продукта.
+Transaction - Модель транзакции пользователя.
+Recommendation - Описывает рекомендацию.
+Rule - Определяет динамическое правило.
+RuleSet - Группа правил для одного продукта.
+RuleStat - Статистика срабатываний правил.
+[Подробное описание классов и методов моделей H2 и JPA](https://github.com/idol696/starbank/wiki/Model)
+
+6. Telegram Bot (bots/)
+Бот отвечает за обработку запросов пользователей через Telegram и взаимодействует с системой рекомендаций.
+
+TelegramBot - Основной обработчик команд бота.
+BotService - Интерфейс для взаимодействия с ботом.
+TelegramBotServiceImpl - Реализация логики работы бота.
+Обработчики команд: /start, /help, /recommend.
+[Подробное описание Telegram Bot](https://github.com/idol696/starbank/wiki/TelegramBot%E2%80%90tech)
+
+7. Конфигурация и интеграция
+application.properties - Основные настройки сервиса (БД, кэширование, Telegram Bot).
+changeset-db-rules.xml - Liquibase-скрипты для работы с динамическими правилами.
