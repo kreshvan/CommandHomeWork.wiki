@@ -1,6 +1,6 @@
 Home
  
-Roman Kuzmin edited this page last week · [2 revisions](https://github.com/IP-Kuzmin/adsOnlineG2/wiki/Home/_history)
+Dmitriev Ivan edited this page last week · [2 revisions]
 📚 Project Title: HomeWork API
 Описание: RESTful API для управления пользователями, объявлениями и комментариями. Реализовано на Java с использованием Spring Boot, Hibernate и OpenAPI для автодокументации.
 
